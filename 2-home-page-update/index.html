@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr Khairil Idham Ismail | Medical doctor and health policy analyst</title>
+<meta name="claude:search" content="A personal academic website with tabbed sections for about, projects, HTA work, publications, talks and contact. It opens with a portrait, a headline and an illustrative cost-effectiveness plane, in navy and jade on a light ground. Visitors switch tabs to browse project cards, report lists and publications. Also called a portfolio, homepage or GitHub Pages profile.">
+<meta name="description" content="Medical doctor working in health systems research and health policy analysis at MaHTAS, Ministry of Health Malaysia. Economic evaluation, health technology assessment and priority setting for Malaysia's national health benefit package.">
+<meta property="og:title" content="Dr Khairil Idham Ismail">
+<meta property="og:description" content="Medical doctor working in health systems research and health policy analysis. Economic evaluation, HTA and priority setting at the Ministry of Health Malaysia.">
+<meta property="og:image" content="https://drkhairilidham.github.io/assets/khairil.jpg">
+<meta property="og:url" content="https://drkhairilidham.github.io/">
+<meta name="theme-color" content="#172A3A">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F7F8F6; --ink:#172A3A; --jade:#1E6B52; --jade-soft:#E3EEE9;
+  --ochre:#B8862B; --mist:#DDE3E1; --slate:#56636E; --white:#fff;
+  --sans:"Instrument Sans",system-ui,sans-serif;
+  --serif:"Source Serif 4",Georgia,serif;
+  --wrap:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.7 var(--serif);-webkit-font-smoothing:antialiased}
+a{color:var(--jade);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--ink)}
+:focus-visible{outline:2px solid var(--ochre);outline-offset:3px;border-radius:2px}
+h1,h2,h3,h4{font-family:var(--sans);line-height:1.2;margin:0;letter-spacing:-.01em}
+p{margin:0 0 1em}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;z-index:99}
+.skip:focus{left:12px}
+
+/* Header + tabs */
+header{position:sticky;top:0;z-index:20;background:rgba(247,248,246,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--mist)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:24px;height:64px}
+.brand{font:600 1rem/1 var(--sans);color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand span{color:var(--slate);font-weight:400}
+nav[role=tablist]{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav[role=tablist]::-webkit-scrollbar{display:none}
+.tab{font:500 .9375rem/1 var(--sans);color:var(--slate);text-decoration:none;padding:10px 14px;border-radius:999px;white-space:nowrap;transition:background .15s,color .15s}
+.tab:hover{color:var(--ink);background:var(--mist)}
+.tab[aria-selected=true]{color:var(--white);background:var(--ink)}
+
+/* Panels */
+.panel{padding:64px 0 96px}
+.js .panel[hidden]{display:none}
+.panel-head{max-width:720px;margin-bottom:44px}
+.panel-head h2{font-size:clamp(1.9rem,3.6vw,2.6rem);font-weight:600;margin-bottom:12px}
+.panel-head p{color:var(--slate);font-size:1.125rem}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center}
+.who{display:flex;align-items:center;gap:18px;margin-bottom:28px}
+.who img{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:3px solid var(--white);box-shadow:0 0 0 1px var(--mist)}
+.who p{margin:0;font:500 .9375rem/1.45 var(--sans);color:var(--slate)}
+.who strong{display:block;color:var(--ink);font-weight:600;font-size:1.0625rem}
+.hero h1{font-size:clamp(2.3rem,5vw,3.6rem);font-weight:600;letter-spacing:-.025em;line-height:1.06;margin-bottom:24px;max-width:15ch}
+.lede{font-size:1.1875rem;max-width:58ch}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{font:600 .9375rem/1 var(--sans);padding:13px 20px;border-radius:8px;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink)}
+.btn.primary{background:var(--ink);color:var(--white)}
+.btn:hover{background:var(--jade);border-color:var(--jade);color:var(--white)}
+
+/* CE plane */
+figure.plane{margin:0;background:var(--white);border:1px solid var(--mist);border-radius:16px;padding:20px 20px 14px}
+figure.plane svg{width:100%;height:auto;display:block}
+figure.plane figcaption{font:400 .875rem/1.5 var(--sans);color:var(--slate);padding:10px 4px 0}
+.axis{stroke:var(--ink);stroke-width:1.2}
+.gridl{stroke:var(--mist);stroke-width:1}
+.wtp{stroke:var(--ochre);stroke-width:2;stroke-dasharray:6 5}
+.ax-label{font:500 12px var(--sans);fill:var(--slate)}
+.wtp-label{font:600 12px var(--sans);fill:var(--ochre)}
+.dot{fill:var(--jade);opacity:.42}
+.dot.out{fill:var(--slate);opacity:.28}
+.mean{fill:var(--ink);stroke:#fff;stroke-width:2}
+
+/* Facts strip */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:72px;border-top:1px solid var(--mist);border-bottom:1px solid var(--mist)}
+.facts div{padding:22px 20px 20px 0}
+.facts div+div{padding-left:20px;border-left:1px solid var(--mist)}
+.facts b{display:block;font:600 1.6rem/1.1 var(--sans);letter-spacing:-.02em}
+.facts span{display:block;font:400 .9rem/1.4 var(--sans);color:var(--slate)}
+
+/* About body */
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:64px;margin-top:72px}
+.prose{max-width:66ch}
+.prose h3,.side h3{font-size:1.25rem;font-weight:600;margin:0 0 14px}
+.prose h3:not(:first-child){margin-top:36px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.tags li{font:500 .875rem/1 var(--sans);background:var(--jade-soft);color:var(--jade);padding:8px 12px;border-radius:6px}
+.side section+section{margin-top:40px}
+.timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--mist)}
+.timeline li{position:relative;padding:0 0 18px 20px;font:400 .9375rem/1.45 var(--sans)}
+.timeline li::before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--paper);border:2px solid var(--jade)}
+.timeline li:first-child::before{background:var(--jade)}
+.timeline time{display:block;font-weight:600;color:var(--ink)}
+.timeline span{color:var(--slate)}
+
+/* Projects */
+.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.feature{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--mist);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.feature:hover{border-color:var(--jade);transform:translateY(-2px);color:var(--ink)}
+.feature .thumb{aspect-ratio:1200/630;background:var(--jade-soft) center/cover no-repeat;border-bottom:1px solid var(--mist)}
+.feature .body{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
+.feature h3{font-size:1.2rem;font-weight:600;margin-bottom:8px}
+.feature p{font-size:1rem;color:var(--slate);margin-bottom:16px}
+.feature .meta{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:500 .8125rem/1 var(--sans);border:1px solid var(--mist);color:var(--slate);padding:6px 10px;border-radius:999px}
+.feature .go{font:600 .9375rem/1 var(--sans);color:var(--jade);margin-top:18px}
+.subhead{font-size:1.4rem;font-weight:600;margin:72px 0 8px}
+.subnote{color:var(--slate);margin-bottom:28px;max-width:62ch}
+.prog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--mist)}
+.prog article{padding:26px 26px 28px 0;border-bottom:1px solid var(--mist)}
+.prog article:not(:nth-child(3n+1)){padding-left:26px;border-left:1px solid var(--mist)}
+.prog h4{font-size:1.0625rem;font-weight:600;margin-bottom:6px}
+.prog .role{font:500 .8125rem/1.3 var(--sans);color:var(--jade);margin-bottom:10px}
+.prog p{font-size:.975rem;color:var(--slate);margin:0}
+
+/* HTA work */
+.reports{list-style:none;margin:0;padding:0;border-top:1px solid var(--mist)}
+.reports li{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:20px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--mist)}
+.reports .yr{font:600 .9375rem/1 var(--sans);color:var(--slate)}
+.reports .t{font-size:1.0625rem}
+.reports .k{font:500 .8125rem/1 var(--sans);color:var(--jade);background:var(--jade-soft);padding:6px 10px;border-radius:6px;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px;margin-top:72px}
+.plain{margin:0;padding-left:1.1em}
+.plain li{margin-bottom:10px}
+.plain li::marker{color:var(--jade)}
+.grants{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:.9375rem}
+.grants td{padding:12px 0;border-bottom:1px solid var(--mist)}
+.grants td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.grants tr.total td{border-bottom:0;border-top:2px solid var(--ink);color:var(--jade)}
+
+/* Publications */
+.pubs{list-style:none;margin:0;padding:0;counter-reset:p}
+.pubs li{padding:22px 0;border-bottom:1px solid var(--mist);max-width:860px}
+.pubs li:first-child{padding-top:0}
+.pubs .title{font-weight:600;display:block;margin-bottom:4px;font-size:1.0625rem}
+.pubs .auth{color:var(--slate);font-size:.975rem}
+.pubs .j{font-style:italic}
+.pubs a{font-family:var(--sans);font-size:.875rem;font-weight:600}
+
+/* Talks */
+.talks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px}
+.talk{background:var(--white);border:1px solid var(--mist);border-radius:12px;padding:20px 22px}
+.talk .where{font:600 .875rem/1.3 var(--sans);color:var(--jade);margin-bottom:6px}
+.talk p{margin:0;font-size:1rem}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:56px;align-items:start}
+.contact-card{background:var(--ink);color:#E8EEF0;border-radius:16px;padding:32px}
+.contact-card h3{color:#fff;font-size:1.2rem;margin-bottom:18px}
+.contact-card dl{margin:0;font-family:var(--sans)}
+.contact-card dt{font-size:.8125rem;color:#9FB0BA;margin-top:16px}
+.contact-card dd{margin:4px 0 0;font-size:1rem}
+.contact-card a{color:#fff}
+.contact-card a:hover{color:#BFE3D3}
+
+footer{border-top:1px solid var(--mist);padding:28px 0;font:400 .875rem/1.5 var(--sans);color:var(--slate)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+/* Load moment (once) */
+@media (prefers-reduced-motion:no-preference){
+  .dot{animation:pop .5s ease-out both}
+  @keyframes pop{from{opacity:0;transform:scale(.2)}}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.feature,.tab{transition:none}}
+
+@media (max-width:920px){
+  .hero,.two,.cols,.contact{grid-template-columns:1fr;gap:44px}
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .facts div:nth-child(3){padding-left:0;border-left:0}
+  .facts div:nth-child(n+3){border-top:1px solid var(--mist)}
+  .prog{grid-template-columns:1fr 1fr}
+  .feature-grid{grid-template-columns:1fr 1fr}
+  .prog article:not(:nth-child(3n+1)){padding-left:0;border-left:0}
+  .prog article:nth-child(2n){padding-left:22px;border-left:1px solid var(--mist)}
+  .brand span{display:none}
+}
+@media (max-width:640px){
+  .wrap{padding:0 20px}
+  .bar{height:auto;flex-direction:column;align-items:flex-start;gap:6px;padding:12px 20px 8px}
+  nav[role=tablist]{width:calc(100% + 12px);margin:0 -6px}
+  .tab{padding:9px 12px}
+  .panel{padding:40px 0 72px}
+  .feature-grid,.talks,.prog{grid-template-columns:1fr}
+  .prog article:nth-child(2n){padding-left:0;border-left:0}
+  .reports li{grid-template-columns:52px minmax(0,1fr)}
+  .reports .k{grid-column:2;justify-self:start}
+}
+@media print{header,.actions,figure.plane{display:none}.js .panel[hidden]{display:block}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#about">Khairil Idham Ismail <span>MD, PhD</span></a>
+    <nav role="tablist" aria-label="Sections">
+      <a class="tab" role="tab" href="#about" aria-controls="about">About</a>
+      <a class="tab" role="tab" href="#projects" aria-controls="projects">Projects</a>
+      <a class="tab" role="tab" href="#hta" aria-controls="hta">HTA work</a>
+      <a class="tab" role="tab" href="#publications" aria-controls="publications">Publications</a>
+      <a class="tab" role="tab" href="#talks" aria-controls="talks">Talks</a>
+      <a class="tab" role="tab" href="#contact" aria-controls="contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ ABOUT ============ -->
+<section id="about" class="panel" role="tabpanel" aria-label="About">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <div class="who">
+          <img src="assets/khairil.jpg" alt="Portrait of Dr Khairil Idham Ismail" width="84" height="84">
+          <p><strong>Dr Khairil Idham Ismail</strong>MaHTAS, Ministry of Health Malaysia</p>
+        </div>
+        <h1>Helping Malaysia decide which health care is worth paying for.</h1>
+        <p class="lede">I'm a medical doctor working in health systems research and health policy analysis, with more than 18 years in the Ministry of Health. I lead economic evaluations that inform coverage decisions and design the priority-setting frameworks behind Malaysia's move to an explicit national health benefit package.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">See my projects</a>
+          <a class="btn" href="#contact">Get in touch</a>
+          <a class="btn" href="https://orcid.org/0000-0002-2709-2078">ORCID</a>
+          <a class="btn" href="https://www.linkedin.com/in/khairil-idham-526a55a6/">LinkedIn</a>
+        </div>
+      </div>
+
+      <figure class="plane" aria-labelledby="plane-cap">
+        <svg id="ceplane" viewBox="0 0 440 312" role="img" aria-label="Illustrative cost-effectiveness plane: simulated results cluster below the willingness-to-pay threshold line">
+          <line class="gridl" x1="40" y1="20" x2="40" y2="300"/>
+          <line class="gridl" x1="40" y1="20" x2="420" y2="20"/>
+          <line class="gridl" x1="420" y1="20" x2="420" y2="300"/>
+          <line class="gridl" x1="40" y1="300" x2="420" y2="300"/>
+          <line class="axis" x1="40" y1="200" x2="420" y2="200"/>
+          <line class="axis" x1="140" y1="20" x2="140" y2="300"/>
+          <g id="dots"></g>
+          <line class="wtp" x1="60" y1="300" x2="420" y2="20"/>
+          <text class="wtp-label" x="318" y="72" text-anchor="end">Willingness-to-pay threshold</text>
+          <text class="ax-label" x="412" y="290" text-anchor="end">Health gained (QALYs)</text>
+          <text class="ax-label" x="148" y="34">Extra cost</text>
+          <circle id="mean" class="mean" cx="262" cy="160" r="6"/>
+        </svg>
+        <figcaption id="plane-cap">The cost-effectiveness plane. Each dot is one simulated run of a model; the question is how many fall below the line.</figcaption>
+      </figure>
+    </div>
+
+    <div class="facts">
+      <div><b>18+ years</b><span>in the Ministry of Health Malaysia</span></div>
+      <div><b>9</b><span>national HTA reports and economic evaluations</span></div>
+      <div><b>RM284,990</b><span>in research grants as investigator</span></div>
+      <div><b>3</b><span>international research collaborations</span></div>
+    </div>
+
+    <div class="two">
+      <div class="prose">
+        <h3>About me</h3>
+        <p>I am Senior Principal Assistant Director in the Health Economics and Value-Based Unit of the Malaysian Health Technology Assessment Section (MaHTAS), Medical Development Division. My work sits where clinical evidence meets budget decisions: building cost-effectiveness models, running HTA for new technologies, and designing the frameworks that decide what a national health benefit package should contain.</p>
+        <p>I came to health policy through the clinic. I trained in medicine in Moscow, then spent a decade in emergency medicine, anaesthesiology and intensive care, and occupational and public health, before completing a PhD in Community Health at Universiti Kebangsaan Malaysia. That clinical grounding shapes how I build models: they have to make sense to the people who will use them.</p>
+        <p>Outside health policy, I write. I have published short stories, poetry and essays, and received the Negeri Sembilan young writers award. I have also written speeches for the Minister and Deputy Minister of Health.</p>
+
+        <h3>What I work on</h3>
+        <ul class="tags">
+          <li>Cost-effectiveness modelling</li>
+          <li>Health technology assessment</li>
+          <li>Health benefit package design</li>
+          <li>Multi-criteria decision analysis</li>
+          <li>Distributional cost-effectiveness analysis</li>
+          <li>Policy Delphi</li>
+          <li>Healthcare financing reform</li>
+          <li>Health security</li>
+          <li>Occupational health and commuting safety</li>
+          <li>PLS-SEM and multilevel modelling</li>
+        </ul>
+      </div>
+
+      <aside class="side">
+        <section>
+          <h3>Career</h3>
+          <ol class="timeline" reversed>
+            <li><time>2023 to now</time>Senior Principal Assistant Director, MaHTAS <span>Ministry of Health</span></li>
+            <li><time>2019 to 2023</time>PhD candidate <span>Universiti Kebangsaan Malaysia</span></li>
+            <li><time>2018 to 2019</time>Senior Principal Assistant Director, public health <span>Putrajaya District Health Office</span></li>
+            <li><time>2017</time>Medical Officer, Occupational Safety and Health Unit <span>Medical Development Division</span></li>
+            <li><time>2016</time>Hajj Medical Officer and emergency response team <span>Lembaga Tabung Haji, Saudi Arabia</span></li>
+            <li><time>2011 to 2018</time>Medical Officer, Anaesthesiology and Intensive Care <span>Hospital Serdang</span></li>
+            <li><time>2008 to 2011</time>House Officer and Medical Officer, Emergency and Trauma <span>Hospital Tuanku Ja'afar, Seremban</span></li>
+          </ol>
+        </section>
+        <section>
+          <h3>Education</h3>
+          <ol class="timeline" reversed>
+            <li><time>2024</time>PhD in Community Health <span>Universiti Kebangsaan Malaysia</span></li>
+            <li><time>2024</time>Advanced Health Economics: DCEA with Prof Richard Cookson, and DICE simulation with Prof J. Jaime Caro <span>National University of Singapore</span></li>
+            <li><time>2016</time>Master of Community Health (Occupational Health) <span>Universiti Kebangsaan Malaysia</span></li>
+            <li><time>2008</time>Doctor of Medicine <span>Russian State Medical University, Moscow</span></li>
+          </ol>
+        </section>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section id="projects" class="panel" role="tabpanel" aria-label="Projects">
+  <div class="wrap">
+    <div class="panel-head">
+      <h2>Projects</h2>
+      <p>Open work you can explore in the browser or download and rerun, followed by the research programmes I lead or contribute to.</p>
+    </div>
+
+    <!-- To add a project: copy one <a class="feature"> block, then change the link, image, title, text and chips. -->
+    <div class="feature-grid">
+      <a class="feature" href="https://drkhairilidham.github.io/ltc-financing-malaysia/">
+        <div class="thumb" style="background-image:url('assets/ltc-financing.jpg')"></div>
+        <div class="body">
+          <h3>Who will pay for care, and who will give it?</h3>
+          <p>An interactive projection of long-term care need, cost and workforce in Malaysia to 2060, with six financing options to compare and assumptions you can change.</p>
+          <div class="meta"><span class="chip">Interactive model</span><span class="chip">Long-term care</span><span class="chip">Health financing</span></div>
+          <span class="go">Explore the model</span>
+        </div>
+      </a>
+      <a class="feature" href="https://drkhairilidham.github.io/paly-autism-caregivers/">
+        <div class="thumb" style="background-image:url('assets/paly-autism.jpg')"></div>
+        <div class="body">
+          <h3>The work parents give up</h3>
+          <p>An open model of the productivity and health that parents of autistic children in Malaysia lose while caring, counted in productivity-adjusted and quality-adjusted life years, 2026 to 2055.</p>
+          <div class="meta"><span class="chip">Open model</span><span class="chip">PALY</span><span class="chip">Excel · Python · R</span></div>
+          <span class="go">See the model</span>
+        </div>
+      </a>
+      <a class="feature" href="https://drkhairilidham.github.io/sabah-health-access/">
+        <div class="thumb" style="background-image:url('assets/sabah.jpg')"></div>
+        <div class="body">
+          <h3>Far from care in Sabah</h3>
+          <p>A road-network map of how long it takes to reach the nearest public clinic, and what one visit costs a household in fares and lost wages, for every populated square kilometre of Sabah.</p>
+          <div class="meta"><span class="chip">Interactive map</span><span class="chip">Geographic access</span><span class="chip">Sabah</span></div>
+          <span class="go">Open the map</span>
+        </div>
+      </a>
+      <a class="feature" href="https://drkhairilidham.github.io/klang-valley-health-access/">
+        <div class="thumb" style="background-image:url('assets/klang-valley.jpg')"></div>
+        <div class="body">
+          <h3>Clinics everywhere, care that costs: the Klang Valley squeeze</h3>
+          <p>GP access across 68 constituencies in Selangor, Kuala Lumpur and Putrajaya, split by who pays and combined with household income into a Squeeze Index of where nearby care is mostly private and incomes are lower.</p>
+          <div class="meta"><span class="chip">Interactive map</span><span class="chip">E2SFCA</span><span class="chip">Klang Valley</span></div>
+          <span class="go">Open the map</span>
+        </div>
+      </a>
+    </div>
+
+    <h3 class="subhead">Research programmes</h3>
+    <p class="subnote">National and international studies I lead or contribute to.</p>
+    <div class="prog">
+      <article>
+        <h4>National Health Benefit Package</h4>
+        <div class="role">Principal investigator, 2023 to now</div>
+        <p>Designing an explicit benefit package for Malaysia through Policy Delphi rounds and stakeholder research, with a pilot package developed with WHO using the UHC Compendium.</p>
+      </article>
+      <article>
+        <h4>KHIDMAT-Dx</h4>
+        <div class="role">Developer, 2025</div>
+        <p>A copyrighted MCDA framework for prioritising biosensor and biomarker technologies, built with MOSTI and Bioeconomy Corporation.</p>
+      </article>
+      <article>
+        <h4>MyNAPHS 2025 to 2030</h4>
+        <div class="role">Lead, economic evaluation framework</div>
+        <p>The economic evaluation framework for Malaysia's National Action Plan for Health Security.</p>
+      </article>
+      <article>
+        <h4>Aversion to health inequality</h4>
+        <div class="role">Investigator, 2026 to now</div>
+        <p>Measuring MOH policymakers' aversion to income and geographical health inequality, to inform distributional cost-effectiveness analysis.</p>
+      </article>
+      <article>
+        <h4>CATCH</h4>
+        <div class="role">Collaborator, 2026 to now</div>
+        <p>Evidence-informed value assessment of paediatric drugs and technologies in Thailand, Malaysia and Japan, led by The Hospital for Sick Children, Canada.</p>
+      </article>
+      <article>
+        <h4>Autism caregiving burden</h4>
+        <div class="role">Collaborator, 2026 to now</div>
+        <p>A population modelling study of the productivity and health burden of autism caregiving in Malaysia. <a href="https://drkhairilidham.github.io/paly-autism-caregivers/">See the model</a>.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HTA WORK ============ -->
+<section id="hta" class="panel" role="tabpanel" aria-label="HTA work">
+  <div class="wrap">
+    <div class="panel-head">
+      <h2>HTA work</h2>
+      <p>National health technology assessments and economic evaluations produced at MaHTAS, plus the committees and grants behind them.</p>
+    </div>
+
+    <ul class="reports">
+      <li><span class="yr">2026</span><span class="t">Organised national prostate cancer screening (lead economic evaluator)</span><span class="k">Cost-effectiveness</span></li>
+      <li><span class="yr">2026</span><span class="t">Hyperbaric oxygen therapy as adjunct therapy for diabetic foot ulcer</span><span class="k">HTA</span></li>
+      <li><span class="yr">2025</span><span class="t">AI for lung nodule detection and follow-up in lung CT</span><span class="k">HTA</span></li>
+      <li><span class="yr">2025</span><span class="t">Automated syphilis screening for blood donors using the reverse algorithm</span><span class="k">HTA</span></li>
+      <li><span class="yr">2024</span><span class="t">Biologics for severe asthma</span><span class="k">Cost-effectiveness</span></li>
+      <li><span class="yr">2024</span><span class="t">CAR-T cell therapy for relapsed or refractory acute lymphoblastic leukaemia</span><span class="k">Cost-effectiveness</span></li>
+      <li><span class="yr">2024</span><span class="t">Wide-field digital imaging for universal neonatal eye screening</span><span class="k">Cost-consequence</span></li>
+      <li><span class="yr">2024</span><span class="t">Robot-assisted gait therapy</span><span class="k">Cost-consequence</span></li>
+      <li><span class="yr">2023</span><span class="t">Intra-articular hyaluronic acid injection for joint disorders</span><span class="k">HTA</span></li>
+    </ul>
+
+    <div class="cols">
+      <div>
+        <h3 class="subhead" style="margin-top:0">Committees and roles</h3>
+        <ul class="plain">
+          <li>Secretariat, MOH Technical Advisory Committee on Health Technology for Economic Evaluation (TACHTEE), 2023 to now</li>
+          <li>Member, working group under the Ministerial Joint Committee on Private Healthcare Costs, 2026</li>
+          <li>Member, committee developing national hyperbaric oxygen therapy guidelines, 2026 to 2028</li>
+          <li>Member, Special Advisory Committee for the Medical Programme, MOH, since 2025</li>
+          <li>Member, Technical Committee for the Health Price Index, 2025</li>
+          <li>Head, Scientific Committee, National HTA Conference marking 30 years of MaHTAS, 2025</li>
+        </ul>
+        <h3 class="subhead">Teaching</h3>
+        <ul class="plain">
+          <li>Speaker, Economic Evaluation Workshop for Clinicians, MOH (2026)</li>
+          <li>Lead trainer, instrument translation and validation workshop, Institute for Health Management (2026)</li>
+          <li>Trainer in parameterisation for economic evaluation, qualitative analysis for HTA, and Shiny dashboards (2024 to 2026)</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="subhead" style="margin-top:0">Research grants</h3>
+        <table class="grants">
+          <tbody>
+            <tr><td>National Health Benefit Package</td><td>RM165,840</td></tr>
+            <tr><td>Road crash involvement among medical doctors</td><td>RM58,200</td></tr>
+            <tr><td>Aversion to health inequality</td><td>RM43,100</td></tr>
+            <tr><td>Work fatigue and commuting accidents</td><td>RM17,850</td></tr>
+            <tr class="total"><td>Total</td><td>RM284,990</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PUBLICATIONS ============ -->
+<section id="publications" class="panel" role="tabpanel" aria-label="Publications">
+  <div class="wrap">
+    <div class="panel-head">
+      <h2>Selected publications</h2>
+      <p>Peer-reviewed work on health benefit packages, AI in screening, and fatigue and road safety among health workers.</p>
+    </div>
+    <ol class="pubs">
+      <li><span class="title">Towards an explicit national health benefit package for Malaysia: a participatory multi-method study into stakeholder perspectives and evidence-informed policy design</span>
+        <span class="auth"><strong>Ismail KI</strong>, Romli EZ, Kamaruzaman HF, et al. <span class="j">BMC Health Services Research</span>, 2026.</span>
+        <a href="https://doi.org/10.1186/s12913-026-15472-4">doi:10.1186/s12913-026-15472-4</a></li>
+      <li><span class="title">A systematic review: the role of artificial intelligence in lung cancer screening in detecting lung nodules on chest X-rays</span>
+        <span class="auth">Megat PMN, <strong>Ismail KI</strong>, et al. <span class="j">Diagnostics</span>, 2025.</span></li>
+      <li><span class="title">Unsafe commute driving behaviour among healthcare workers: a combined scoping review and concept analysis</span>
+        <span class="auth"><strong>Ismail KI</strong>, et al. <span class="j">Arhiv za Higijenu Rada i Toksikologiju</span>, 2025;76:3930.</span></li>
+      <li><span class="title">Multilevel moderated mediation effects of sleep on the relationship between individual demands and daily unsafe driving while commuting via persistent fatigue of hospital nurses</span>
+        <span class="auth"><strong>Ismail KI</strong>, et al. <span class="j">Safety Science</span>, 2024.</span></li>
+      <li><span class="title">Development and evaluation of a scale to measure nurses' unsafe driving behaviour while commuting</span>
+        <span class="auth"><strong>Ismail KI</strong>, et al. <span class="j">Heliyon</span>, 2023.</span></li>
+      <li><span class="title">Prevalence and associated factors of road crash involvement among medical doctors: systematic review and meta-analysis</span>
+        <span class="auth"><span class="j">Malta Medical Journal</span>, 2023;35(1).</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ TALKS ============ -->
+<section id="talks" class="panel" role="tabpanel" aria-label="Talks">
+  <div class="wrap">
+    <div class="panel-head">
+      <h2>Talks and international engagement</h2>
+      <p>Recent presentations, panels and workshops at HTAi, SMDM, IHEA and regional meetings.</p>
+    </div>
+    <div class="talks">
+      <div class="talk"><div class="where">HTAi Annual Meeting, Istanbul, 2026</div><p>Transforming innovation governance through HTA principles: KHIDMAT-Dx as a structured MCDA framework for demand signalling in Malaysia</p></div>
+      <div class="talk"><div class="where">HTAi Annual Meeting, Istanbul, 2026</div><p>What matters to whom: embedding stakeholder values in national health benefit package design</p></div>
+      <div class="talk"><div class="where">SMDM Annual Meeting, Oslo, 2026</div><p>Cost-consequences of AI for lung nodule detection</p></div>
+      <div class="talk"><div class="where">SMDM Annual Meeting, Oslo, 2026</div><p>MCDA for the prioritization of biosensor-omics development for the nation</p></div>
+      <div class="talk"><div class="where">SMDM Annual Meeting, Oslo, 2026</div><p>National health benefit packages: exploring the transition from implicit to explicit models</p></div>
+      <div class="talk"><div class="where">IHEA World Congress, Bali, 2025</div><p>Wide-field digital imaging for universal neonatal eye screening: feasibility and economic implications</p></div>
+      <div class="talk"><div class="where">MIH Megatrends, Kuala Lumpur, 2025</div><p>Modeling of tezepelumab for severe asthma: a cost-effectiveness study</p></div>
+    </div>
+
+    <h3 class="subhead">Panels, workshops and recognition</h3>
+    <ul class="plain" style="max-width:820px">
+      <li>HTAi 2026, Istanbul: workshop facilitator (Institutionalizing HTA) and panellist (Patient Involvement in HTA in Low-Resource Settings); Participation Grant recipient</li>
+      <li>SMDM 48th Annual Meeting 2026, Oslo: Career Development panellist; scholarship recipient</li>
+      <li>INAHTA Congress 2026, Istanbul: MaHTAS representative</li>
+      <li>GIN 2026, Kuala Lumpur: volunteer and participant</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="panel" role="tabpanel" aria-label="Contact">
+  <div class="wrap">
+    <div class="contact">
+      <div class="panel-head" style="margin:0">
+        <h2>Contact</h2>
+        <p>I welcome collaboration on economic evaluation, HTA, priority setting and distributional analysis, and invitations to teach or speak.</p>
+        <p>For anything about a Ministry of Health assessment, please use my official address.</p>
+      </div>
+      <div class="contact-card">
+        <h3>Dr Khairil Idham Ismail</h3>
+        <dl>
+          <dt>Official email</dt>
+          <dd><a href="mailto:khairilidham@moh.gov.my">khairilidham@moh.gov.my</a></dd>
+          <dt>Personal email</dt>
+          <dd><a href="mailto:khairilidham@gmail.com">khairilidham@gmail.com</a></dd>
+          <dt>LinkedIn</dt>
+          <dd><a href="https://www.linkedin.com/in/khairil-idham-526a55a6/">linkedin.com/in/khairil-idham-526a55a6</a></dd>
+          <dt>ORCID</dt>
+          <dd><a href="https://orcid.org/0000-0002-2709-2078">orcid.org/0000-0002-2709-2078</a></dd>
+          <dt>GitHub</dt>
+          <dd><a href="https://github.com/drkhairilidham">github.com/drkhairilidham</a></dd>
+          <!-- Add more profiles by copying a dt/dd pair, e.g.
+          <dt>Google Scholar</dt><dd><a href="https://scholar.google.com/citations?user=XXXX">Google Scholar profile</a></dd>
+          -->
+          <dt>Workplace</dt>
+          <dd>Malaysian Health Technology Assessment Section (MaHTAS), Medical Development Division, Ministry of Health Malaysia, Putrajaya</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="yr">2026</span> Khairil Idham Ismail</span>
+    <span>Views here are my own and not those of the Ministry of Health Malaysia.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  var panels=[].slice.call(document.querySelectorAll('.panel'));
+  var ids=panels.map(function(p){return p.id});
+  function show(id,focus){
+    if(ids.indexOf(id)<0) id='about';
+    panels.forEach(function(p){p.hidden=p.id!==id});
+    tabs.forEach(function(t){var on=t.getAttribute('href')==='#'+id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;
+      if(on&&t.scrollIntoView&&window.innerWidth<640)t.scrollIntoView({block:'nearest',inline:'center'});});
+    window.scrollTo(0,0);
+    if(focus){var h=document.querySelector('#'+id+' h1, #'+id+' h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true});}}
+  }
+  // Any in-page link to a panel switches tab
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#"]'); if(!a) return;
+    var id=a.getAttribute('href').slice(1);
+    if(ids.indexOf(id)>=0){e.preventDefault();history.pushState(null,'','#'+id);show(id,true);}
+  });
+  window.addEventListener('popstate',function(){show(location.hash.slice(1))});
+  // Arrow keys between tabs
+  document.querySelector('nav[role=tablist]').addEventListener('keydown',function(e){
+    var i=tabs.indexOf(document.activeElement); if(i<0) return;
+    var n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:null; if(n===null) return;
+    e.preventDefault(); var t=tabs[(n+tabs.length)%tabs.length]; t.focus(); t.click();
+  });
+  show(location.hash.slice(1)||'about');
+  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  // CE plane: draw a seeded PSA cloud once
+  var g=document.getElementById('dots'),ns='http://www.w3.org/2000/svg',s=7;
+  function r(){s=(s*16807)%2147483647;return s/2147483647}
+  function n(){return Math.sqrt(-2*Math.log(r()))*Math.cos(2*Math.PI*r())}
+  for(var k=0;k<170;k++){
+    var x=262+n()*36, y=160+n()*20-(x-262)*0.35;
+    if(x<46||x>414||y<26||y>270) continue;
+    var below = y > 300-(x-60)*(280/360); // under the threshold line (SVG y grows downward)
+    var c=document.createElementNS(ns,'circle');
+    c.setAttribute('cx',x.toFixed(1));c.setAttribute('cy',y.toFixed(1));c.setAttribute('r','3.2');
+    c.setAttribute('class','dot'+(below?'':' out'));
+    c.style.transformOrigin=x.toFixed(1)+'px '+y.toFixed(1)+'px';
+    c.style.animationDelay=(k*6)+'ms';
+    g.appendChild(c);
+  }
+})();
+</script>
+</body>
+</html>
